@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyday MD — 隱私政策</title>
+<style>
+  :root {
+    --bg: #f6f6f4;
+    --surface: #ffffff;
+    --text: #3b3a39;
+    --muted: #6f6b68;
+    --border: #e5e7eb;
+    --primary: #227862;
+    --accent: #c78daf;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 64px 28px 96px;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+  }
+  .meta {
+    color: var(--muted);
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    margin-bottom: 48px;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 48px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 32px 0 8px;
+    color: var(--text);
+  }
+  p { margin: 0 0 16px; }
+  ul {
+    padding-left: 20px;
+    margin: 0 0 20px;
+  }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; color: var(--text); }
+  a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: rgba(34, 120, 98, 0.35);
+    text-underline-offset: 3px;
+  }
+  a:hover { text-decoration-color: var(--primary); }
+  .summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 0 0 40px;
+  }
+  .summary p { margin: 0; }
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 56px 0 24px;
+  }
+  .footer-note {
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+  }
+  code {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    background: #f3f4f6;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Hyday MD — 隱私政策</h1>
+<div class="meta">最後更新：2026-04-17</div>
+
+<div class="summary">
+  <p><strong>Hyday MD 不蒐集、不追蹤、不上傳任何使用者資料。</strong> 所有檔案讀寫都在你的裝置上進行。</p>
+</div>
+
+<h2>細節</h2>
+
+<h3>我們不蒐集</h3>
+<ul>
+  <li>個人識別資料（姓名、email、生日、地理位置等）</li>
+  <li>裝置識別碼（UUID、廣告 ID、IDFA）</li>
+  <li>使用行為（開啟過哪些檔案、閱讀時間、滑動軌跡等）</li>
+  <li>Crash log 或錯誤回報</li>
+  <li>分析統計（沒有串 Firebase Analytics、Google Analytics、Mixpanel、Amplitude、Sentry 或任何類似服務）</li>
+</ul>
+
+<h3>我們儲存在你裝置上的資訊</h3>
+<p>僅限以下，全部不離開你的裝置：</p>
+<ul>
+  <li><strong>最近開啟的資料夾清單</strong>：讓你下次開啟 app 不用重新選資料夾。儲存在 iOS 的 UserDefaults（shared preferences）內。包含資料夾顯示名稱、安全性作用域 bookmark（Apple 的加密資料結構，只有本 app 能解）、上次開啟時間。</li>
+  <li><strong>最近開啟的檔案清單</strong>：讓你從首頁快速跳回最近閱讀的筆記。儲存在同一個 UserDefaults，包含檔案顯示名稱、路徑、其所屬的資料夾路徑、上次開啟時間。</li>
+  <li><strong>無其他本地儲存</strong>：不建立資料庫、不寫 log 檔、不快取圖片到永久位置。</li>
+</ul>
+
+<h3>檔案存取</h3>
+<ul>
+  <li>使用 iOS 原生 <code>UIDocumentPickerViewController</code> 讓你自行選取要閱讀的資料夾或檔案</li>
+  <li>本 app <strong>沒有</strong>「完整磁碟存取」權限，僅能存取你透過選擇器明確授權的檔案</li>
+  <li>檔案同步（例如 iCloud Drive）由 Apple 作業系統處理，本 app 不介入也不查看同步狀態</li>
+</ul>
+
+<h3>網路連線</h3>
+<ul>
+  <li>本 app 在一般使用情境下<strong>不對任何伺服器發送請求</strong></li>
+  <li>例外：當你的 markdown 檔案內含 <code>http://</code> / <code>https://</code> 圖片連結時，iOS 會依標準機制下載該圖片以供顯示。這個下載由 iOS 發起，Hyday MD 本身不記錄、不轉送</li>
+</ul>
+
+<h3>第三方元件</h3>
+<p>以下開源元件構成 app 的一部分，各自遵循其授權條款，<strong>皆不包含追蹤或資料蒐集功能</strong>：</p>
+<ul>
+  <li>markdown_widget (BSD-3-Clause)</li>
+  <li>markdown (BSD-3-Clause)</li>
+  <li>flutter_math_fork (Apache-2.0)</li>
+  <li>flutter_highlight (MIT)</li>
+  <li>file_picker (MIT)</li>
+  <li>yaml (BSD-3-Clause)</li>
+  <li>shared_preferences (BSD-3-Clause)</li>
+  <li>url_launcher (BSD-3-Clause)</li>
+  <li>flutter_launcher_icons (MIT, 僅開發時使用)</li>
+</ul>
+
+<h3>兒童隱私</h3>
+<p>本 app 不針對 13 歲以下兒童設計，也不蒐集任何兒童資料。</p>
+
+<h3>變更通知</h3>
+<p>如未來隱私政策有變更，將更新此頁面並更新最後更新日期。重大變更會在 app 內通知。</p>
+
+<h3>聯繫</h3>
+<p>如對本政策有疑問，請聯繫 <a href="mailto:mukispace@gmail.com">mukispace@gmail.com</a></p>
+
+<hr>
+
+<p class="footer-note">Hyday MD 是 <a href="https://hyday.web.app/">Hyday</a> 筆記 app 的行動閱讀器。Hyday MD 本身不連接 Hyday 的伺服器或帳號系統。</p>
+
+</main>
+</body>
+</html>

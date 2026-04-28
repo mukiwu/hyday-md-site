@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyday MD — 支援中心</title>
+<meta name="description" content="Hyday MD 的使用說明、常見問題與聯絡方式。">
+<style>
+  :root {
+    --bg: #f6f6f4;
+    --surface: #ffffff;
+    --text: #3b3a39;
+    --muted: #6f6b68;
+    --border: #e5e7eb;
+    --primary: #227862;
+    --accent: #c78daf;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 64px 28px 96px;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+  }
+  .meta {
+    color: var(--muted);
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    margin-bottom: 48px;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 48px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 32px 0 8px;
+    color: var(--text);
+  }
+  p { margin: 0 0 16px; }
+  ul {
+    padding-left: 20px;
+    margin: 0 0 20px;
+  }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; color: var(--text); }
+  a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: rgba(34, 120, 98, 0.35);
+    text-underline-offset: 3px;
+  }
+  a:hover { text-decoration-color: var(--primary); }
+  .summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 0 0 40px;
+  }
+  .summary p { margin: 0; }
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 0 0 32px;
+  }
+  .contact-card h3 {
+    margin-top: 0;
+  }
+  .contact-card .channel {
+    margin: 16px 0 0;
+    padding: 12px 16px;
+    background: var(--bg);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: baseline;
+  }
+  .contact-card .channel-label {
+    font-weight: 600;
+    color: var(--text);
+    min-width: 88px;
+  }
+  .contact-card .channel-note {
+    color: var(--muted);
+    font-size: 13px;
+    width: 100%;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 56px 0 24px;
+  }
+  .footer-note {
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+  }
+  code {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    background: #f3f4f6;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0 0 12px;
+  }
+  details[open] {
+    padding-bottom: 16px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text);
+    padding: 4px 0;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: "+";
+    display: inline-block;
+    width: 18px;
+    color: var(--primary);
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  details[open] summary::before {
+    content: "−";
+  }
+  details > p, details > ul {
+    margin-top: 12px;
+    margin-bottom: 0;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Hyday MD — 支援中心</h1>
+<div class="meta">最後更新：2026-04-28</div>
+
+<div class="summary">
+  <p>Hyday MD 是一個離線的 Markdown 閱讀器，沒有帳號系統、沒有伺服器、不需註冊。如果你遇到問題或有建議，請透過下方任一管道聯繫。</p>
+</div>
+
+<h2>聯繫管道</h2>
+
+<div class="contact-card">
+  <h3>主要聯絡方式</h3>
+  <div class="channel">
+    <span class="channel-label">Email</span>
+    <a href="mailto:mukispace@gmail.com">mukispace@gmail.com</a>
+    <span class="channel-note">最快可在 1–3 個工作天內回覆。問題回報、功能建議、商業合作請優先使用 email。</span>
+  </div>
+  <div class="channel">
+    <span class="channel-label">Discord</span>
+    <a href="https://discord.gg/cqhaajP9" target="_blank" rel="noopener noreferrer">加入社群</a>
+    <span class="channel-note">與其他使用者交流、追蹤更新、即時討論。社群討論為輔助管道，正式問題回報建議用 email。</span>
+  </div>
+</div>
+
+<h2>常見問題</h2>
+
+<details>
+<summary>如何打開我的 Markdown 資料夾？</summary>
+<p>首次開啟 Hyday MD 時，點選首頁的「選擇資料夾」，會出現 iOS 原生的檔案選擇器。選定資料夾後，Hyday MD 會記住這個位置，下次重開 app 不需再次選取。</p>
+<p>支援來源：iCloud Drive、本機「我的 iPhone」、其他第三方雲端（Dropbox、Google Drive 等需先在「檔案」app 啟用）。</p>
+</details>
+
+<details>
+<summary>為什麼在檔案選擇器看不到 iCloud Drive？</summary>
+<p>請確認以下設定：</p>
+<ul>
+  <li>iOS「設定」→「[你的名字]」→「iCloud」→「iCloud Drive」是否已開啟</li>
+  <li>iOS「檔案」app 內，左上角「瀏覽」→「⋯」→「編輯」，確認「iCloud Drive」已勾選顯示</li>
+  <li>網路連線正常（首次同步需要連網）</li>
+</ul>
+</details>
+
+<details>
+<summary>圖片或附件無法顯示？</summary>
+<p>Hyday MD 解析圖片路徑的順序如下：</p>
+<ul>
+  <li><strong>相對路徑</strong>：以 .md 檔案所在位置為基準解析，例如 <code>![](images/cover.png)</code></li>
+  <li><strong>網路圖片</strong>：<code>http://</code> 或 <code>https://</code> 開頭，需要連網</li>
+  <li><strong><code>hyday-asset://</code> 自訂 scheme</strong>：自動對應到 vault 根目錄的 <code>assets/</code> 資料夾</li>
+</ul>
+<p>若圖片仍無法顯示，請確認檔案路徑大小寫是否相符（iOS 檔案系統大小寫敏感）。</p>
+</details>
+
+<details>
+<summary>LaTeX 數學公式無法渲染？</summary>
+<p>Hyday MD 支援以下兩種語法：</p>
+<ul>
+  <li><strong>Inline</strong>：<code>$E = mc^2$</code></li>
+  <li><strong>Block</strong>：<code>$$\int_0^\infty e^{-x} dx$$</code>（前後需獨立成行）</li>
+</ul>
+<p>如使用 <code>\(...\)</code> 或 <code>\[...\]</code> 等其他標記，目前不支援，請改用 <code>$</code> 形式。</p>
+</details>
+
+<details>
+<summary>我修改檔案後，<code>lastModified</code> 為什麼變了？</summary>
+<p>這是預期行為。當你在 Hyday MD 內按下「儲存」，frontmatter 內的 <code>lastModified</code> 會自動更新為當下的本地時區時間，方便筆記管理。如不希望更新，請使用其他編輯器修改檔案。</p>
+</details>
+
+<details>
+<summary>app 支援哪些 iOS 版本？</summary>
+<p>Hyday MD 需要 <strong>iOS 14 或更新版本</strong>。建議使用 iOS 16 以上以獲得最佳體驗。</p>
+</details>
+
+<details>
+<summary>如何清除「最近檔案」或「最近資料夾」？</summary>
+<p>長按列表中的項目可移除單一紀錄。若想完全重設，請於 iOS「設定」→「一般」→「iPhone 儲存空間」→ 選擇 Hyday MD →「卸載 App」，重新安裝即可清空所有紀錄（已選定的 iCloud 資料夾本身不會被刪除）。</p>
+</details>
+
+<h2>回報問題</h2>
+
+<p>回報 bug 時，附上以下資訊能加快處理：</p>
+<ul>
+  <li>iOS 版本（設定 → 一般 → 關於本機 → iOS 版本）</li>
+  <li>裝置型號（例如 iPhone 15 Pro）</li>
+  <li>Hyday MD 版本（在 app 內 About 頁面）</li>
+  <li>具體操作步驟</li>
+  <li>預期行為 vs 實際行為</li>
+  <li>若有問題截圖更佳</li>
+</ul>
+
+<h2>系統需求</h2>
+<ul>
+  <li>iPhone：iOS 14 或更新版本</li>
+  <li>iPad：iPadOS 14 或更新版本</li>
+  <li>儲存空間：約 30 MB</li>
+  <li>網路：非必要（除非載入網路圖片）</li>
+</ul>
+
+<h2>隱私說明</h2>
+<p>Hyday MD 不蒐集、不追蹤、不上傳任何使用者資料。詳細請見<a href="../privacy/">隱私政策</a>。</p>
+
+<hr>
+
+<p class="footer-note">Hyday MD 是 <a href="https://hyday.web.app/" target="_blank" rel="noopener noreferrer">Hyday</a> 筆記 app 的行動閱讀器。Hyday MD 本身不連接 Hyday 的伺服器或帳號系統。</p>
+
+</main>
+</body>
+</html>
