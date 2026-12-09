@@ -101,10 +101,10 @@
 <main>
 
 <h1>Hyday MD — 隱私政策</h1>
-<div class="meta">最後更新：2026-04-17</div>
+<div class="meta">最後更新：2026-12-09 · <a href="#en" lang="en">English</a></div>
 
 <div class="summary">
-  <p><strong>Hyday MD 不蒐集、不追蹤、不上傳任何使用者資料。</strong> 所有檔案讀寫都在你的裝置上進行。</p>
+  <p><strong>Hyday MD 不蒐集、不追蹤任何使用者資料，開發者也沒有任何伺服器接收你的資料</strong>，檔案都在你的裝置上讀寫；只有在你登入 Google 雲端硬碟時，app 會從你的裝置直接連到 Google，讀寫你在 app 裡選擇的檔案</p>
 </div>
 
 <h2>細節</h2>
@@ -119,11 +119,12 @@
 </ul>
 
 <h3>我們儲存在你裝置上的資訊</h3>
-<p>僅限以下，全部不離開你的裝置：</p>
+<p>僅限以下，除了 Google 雲端硬碟一節說明的存檔上傳，都不會離開你的裝置：</p>
 <ul>
-  <li><strong>最近開啟的資料夾清單</strong>：讓你下次開啟 app 不用重新選資料夾。儲存在 iOS 的 UserDefaults（shared preferences）內。包含資料夾顯示名稱、安全性作用域 bookmark（Apple 的加密資料結構，只有本 app 能解）、上次開啟時間。</li>
-  <li><strong>最近開啟的檔案清單</strong>：讓你從首頁快速跳回最近閱讀的筆記。儲存在同一個 UserDefaults，包含檔案顯示名稱、路徑、其所屬的資料夾路徑、上次開啟時間。</li>
-  <li><strong>無其他本地儲存</strong>：不建立資料庫、不寫 log 檔、不快取圖片到永久位置。</li>
+  <li><strong>最近開啟的資料夾清單</strong>：讓你下次開啟 app 不用重新選資料夾。儲存在 iOS 的 UserDefaults（shared preferences）內。包含資料夾顯示名稱、安全性作用域 bookmark（Apple 的加密資料結構，只有本 app 能解）、上次開啟時間；來自 Google 雲端硬碟的資料夾記錄的是 Drive 資料夾 ID，沒有 bookmark</li>
+  <li><strong>最近開啟的檔案清單</strong>：讓你從首頁快速跳回最近閱讀的筆記。儲存在同一個 UserDefaults，包含檔案顯示名稱、路徑、其所屬的資料夾路徑、上次開啟時間；來自 Google 雲端硬碟的檔案另外記錄 Drive 檔案 ID</li>
+  <li><strong>Google 雲端硬碟的快取與登入資訊</strong>：只有登入 Google 雲端硬碟後才會產生，內容見 <a href="#google-drive">Google 雲端硬碟</a>一節</li>
+  <li>除此之外，我們不建立資料庫，也不寫 log 檔</li>
 </ul>
 
 <h3>檔案存取</h3>
@@ -131,11 +132,61 @@
   <li>使用 iOS 原生 <code>UIDocumentPickerViewController</code> 讓你自行選取要閱讀的資料夾或檔案</li>
   <li>本 app <strong>沒有</strong>「完整磁碟存取」權限，僅能存取你透過選擇器明確授權的檔案</li>
   <li>檔案同步（例如 iCloud Drive）由 Apple 作業系統處理，本 app 不介入也不查看同步狀態</li>
+  <li>Google 雲端硬碟不經過 iOS 的檔案選擇器，由 app 透過 Google 的 API 讀寫，說明見下一節</li>
+</ul>
+
+<h3 id="google-drive">Google 雲端硬碟</h3>
+<p>登入 Google 雲端硬碟是選用功能，不登入也能使用 app 的其他功能</p>
+
+<p><strong>登入方式</strong></p>
+<ul>
+  <li>透過 Apple 的 <code>ASWebAuthenticationSession</code> 開啟 Google 自己的登入頁，Hyday MD 看不到你的 Google 密碼</li>
+  <li>這個功能沒有使用 Google 的 SDK，由 app 直接呼叫 Google 的登入與 Drive API</li>
+</ul>
+
+<p><strong>要求的權限</strong></p>
+<ul>
+  <li>要求 <code>https://www.googleapis.com/auth/drive</code>，因為 app 要讀取你所選資料夾裡的所有 markdown 與圖片，並把你編輯後的內容寫回原本的檔案</li>
+  <li>範圍較小的 <code>drive.file</code> 在選取資料夾後仍讀不到資料夾裡的檔案，<code>drive.readonly</code> 則不能寫回，兩者都無法提供這個功能</li>
+</ul>
+
+<p><strong>實際讀寫的內容</strong></p>
+<ul>
+  <li>讀取：你在 app 裡瀏覽的資料夾清單，以及你選擇的資料夾或單一檔案裡的 markdown 與圖片</li>
+  <li>寫入：只有在你存檔或勾選 checkbox 時，才把那一個檔案的新內容寫回 Google 雲端硬碟上的原檔</li>
+  <li>app 不會在你的 Google 雲端硬碟新增、刪除、移動或分享任何檔案</li>
+  <li>讀取 Google 帳號的 email，只用來在 app 裡顯示目前登入的帳號，不寫入儲存空間，也不傳送給任何人</li>
+</ul>
+
+<p><strong>儲存在裝置上的資料</strong></p>
+<ul>
+  <li>Google 授權用的 refresh token 存在 iOS 的 Keychain，access token 只留在記憶體</li>
+  <li>下載的檔案存放在 app 的 Application Support 資料夾作為快取，資料夾裡另有一個清單檔，記錄每個檔案的 Drive 檔案 ID、修改時間，以及是否有尚未上傳的修改</li>
+</ul>
+
+<p><strong>資料傳輸</strong></p>
+<ul>
+  <li>所有連線都從你的裝置經 HTTPS 直接連到 Google（<code>accounts.google.com</code>、<code>oauth2.googleapis.com</code>、<code>www.googleapis.com</code>），不經過開發者或任何第三方的伺服器</li>
+  <li>開發者無法取得你的 Google 帳號資訊、檔案內容或授權 token</li>
+</ul>
+
+<p><strong>使用限制</strong></p>
+<ul>
+  <li>Google 雲端硬碟的資料只用來在 app 裡顯示與編輯你的檔案，不用於廣告，不出售，不提供給任何第三方，也不用來訓練 AI 或機器學習模型</li>
+  <li>Hyday MD 使用與傳輸從 Google API 取得的資訊，遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>，包括其中的 Limited Use 規定</li>
+</ul>
+
+<p><strong>登出與刪除</strong></p>
+<ul>
+  <li>在 app 首頁登出 Google 雲端硬碟，會刪除 Keychain 裡的 refresh token</li>
+  <li>登出不會刪除已下載的快取檔案，刪除 app 時快取會一併移除</li>
+  <li>要撤銷 Hyday MD 對你 Google 帳號的存取權，請到 Google 帳戶的<a href="https://myaccount.google.com/permissions">第三方存取權頁面</a>移除 Hyday MD</li>
 </ul>
 
 <h3>網路連線</h3>
 <ul>
-  <li>本 app 在一般使用情境下<strong>不對任何伺服器發送請求</strong></li>
+  <li>沒有登入 Google 雲端硬碟時，本 app <strong>不對任何伺服器發送請求</strong></li>
+  <li>登入 Google 雲端硬碟後，app 只連線到 Google 的登入與 Drive API，用途見上一節</li>
   <li>例外：當你的 markdown 檔案內含 <code>http://</code> / <code>https://</code> 圖片連結時，iOS 會依標準機制下載該圖片以供顯示。這個下載由 iOS 發起，Hyday MD 本身不記錄、不轉送</li>
 </ul>
 
@@ -146,10 +197,13 @@
   <li>markdown (BSD-3-Clause)</li>
   <li>flutter_math_fork (Apache-2.0)</li>
   <li>flutter_highlight (MIT)</li>
+  <li>pele (MIT)</li>
   <li>file_picker (MIT)</li>
   <li>yaml (BSD-3-Clause)</li>
   <li>shared_preferences (BSD-3-Clause)</li>
   <li>url_launcher (BSD-3-Clause)</li>
+  <li>flutter_inappwebview (Apache-2.0)</li>
+  <li>package_info_plus (BSD-3-Clause)</li>
   <li>flutter_launcher_icons (MIT, 僅開發時使用)</li>
 </ul>
 
@@ -165,6 +219,132 @@
 <hr>
 
 <p class="footer-note">Hyday MD 是 <a href="https://hyday.web.app/">Hyday</a> 筆記 app 的行動閱讀器。Hyday MD 本身不連接 Hyday 的伺服器或帳號系統。</p>
+
+<hr>
+
+<section id="en" lang="en">
+
+<h1>Hyday MD Privacy Policy</h1>
+<div class="meta">Last updated: 2026-12-09</div>
+
+<div class="summary">
+  <p><strong>Hyday MD does not collect or track any user data, and the developer runs no server that receives your data.</strong> Files are read and written on your device. Only when you sign in to Google Drive does the app connect from your device directly to Google, to read and write the files you choose in the app.</p>
+</div>
+
+<h2>Details</h2>
+
+<h3>What we do not collect</h3>
+<ul>
+  <li>Personal information (name, email, birthday, location, and so on)</li>
+  <li>Device identifiers (UUID, advertising ID, IDFA)</li>
+  <li>Usage behavior (which files you open, reading time, scrolling, and so on)</li>
+  <li>Crash logs or error reports</li>
+  <li>Analytics (no Firebase Analytics, Google Analytics, Mixpanel, Amplitude, Sentry, or any similar service)</li>
+</ul>
+
+<h3>What is stored on your device</h3>
+<p>Only the following. Apart from saved edits uploaded as described in the Google Drive section, none of it leaves your device:</p>
+<ul>
+  <li><strong>Recent folders</strong>, so you do not have to pick the folder again next time. Stored in iOS UserDefaults (shared preferences): the folder's display name, a security-scoped bookmark (an encrypted Apple data structure only this app can resolve), and when it was last opened. Google Drive folders store the Drive folder ID instead of a bookmark.</li>
+  <li><strong>Recent files</strong>, so you can jump back to notes from the home screen. Stored in the same UserDefaults: the file's display name, path, parent folder path, and when it was last opened. Google Drive files also store the Drive file ID.</li>
+  <li><strong>Google Drive cache and sign-in data</strong>, created only after you sign in to Google Drive. See the <a href="#en-google-drive">Google Drive</a> section.</li>
+  <li>Nothing else. We do not create databases or write log files.</li>
+</ul>
+
+<h3>File access</h3>
+<ul>
+  <li>You choose the folders or files to read through the native iOS <code>UIDocumentPickerViewController</code>.</li>
+  <li>The app has <strong>no</strong> full disk access. It can only access files you explicitly grant through the picker.</li>
+  <li>File syncing such as iCloud Drive is handled by iOS. The app does not take part in it or inspect its status.</li>
+  <li>Google Drive does not go through the iOS picker. The app reads and writes it through Google's API, as described below.</li>
+</ul>
+
+<h3 id="en-google-drive">Google Drive</h3>
+<p>Signing in to Google Drive is optional. Every other feature works without it.</p>
+
+<p><strong>Sign-in</strong></p>
+<ul>
+  <li>Sign-in opens Google's own sign-in page through Apple's <code>ASWebAuthenticationSession</code>. Hyday MD never sees your Google password.</li>
+  <li>The feature does not use a Google SDK. The app calls Google's sign-in and Drive APIs directly.</li>
+</ul>
+
+<p><strong>Requested scope</strong></p>
+<ul>
+  <li>The app requests <code>https://www.googleapis.com/auth/drive</code> because it reads every markdown file and image in the folder you choose and writes your edits back to the original files.</li>
+  <li>The narrower <code>drive.file</code> scope cannot read the files inside a chosen folder, and <code>drive.readonly</code> cannot write back, so neither supports this feature.</li>
+</ul>
+
+<p><strong>What the app reads and writes</strong></p>
+<ul>
+  <li>Reads: the folder listings you browse in the app, and the markdown files and images in the folder or single file you choose.</li>
+  <li>Writes: only when you save or tick a checkbox, and only the new content of that one file, written back to the original file in Google Drive.</li>
+  <li>The app never creates, deletes, moves, or shares files in your Google Drive.</li>
+  <li>The app reads your Google account's email address only to show which account is signed in. It is not written to storage or sent to anyone.</li>
+</ul>
+
+<p><strong>Data stored on your device</strong></p>
+<ul>
+  <li>The Google refresh token is stored in the iOS Keychain. The access token is kept in memory only.</li>
+  <li>Downloaded files are cached in the app's Application Support folder, together with a manifest recording each file's Drive file ID, modified time, and whether it has edits not yet uploaded.</li>
+</ul>
+
+<p><strong>Data transfer</strong></p>
+<ul>
+  <li>All connections go over HTTPS from your device directly to Google (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>www.googleapis.com</code>), never through the developer's or any third party's servers.</li>
+  <li>The developer has no access to your Google account information, file contents, or tokens.</li>
+</ul>
+
+<p><strong>Use of Google user data</strong></p>
+<ul>
+  <li>Google Drive data is used only to display and edit your files in the app. It is not used for advertising, not sold, not shared with any third party, and not used to train AI or machine learning models.</li>
+  <li>Hyday MD's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+</ul>
+
+<p><strong>Signing out and deletion</strong></p>
+<ul>
+  <li>Signing out of Google Drive on the app's home screen deletes the refresh token from the Keychain.</li>
+  <li>Signing out does not delete cached files. Deleting the app removes the cache.</li>
+  <li>To revoke Hyday MD's access to your Google account, remove Hyday MD on your Google Account's <a href="https://myaccount.google.com/permissions">third-party access page</a>.</li>
+</ul>
+
+<h3>Network connections</h3>
+<ul>
+  <li>When you are not signed in to Google Drive, the app <strong>sends no requests to any server</strong>.</li>
+  <li>When you are signed in, the app connects only to Google's sign-in and Drive APIs, for the purposes above.</li>
+  <li>Exception: when a markdown file contains <code>http://</code> or <code>https://</code> image links, iOS downloads those images through its standard mechanism to display them. Hyday MD itself does not log or forward them.</li>
+</ul>
+
+<h3>Third-party components</h3>
+<p>The following open-source components are part of the app, each under its own license. <strong>None of them includes tracking or data collection.</strong></p>
+<ul>
+  <li>markdown_widget (BSD-3-Clause)</li>
+  <li>markdown (BSD-3-Clause)</li>
+  <li>flutter_math_fork (Apache-2.0)</li>
+  <li>flutter_highlight (MIT)</li>
+  <li>pele (MIT)</li>
+  <li>file_picker (MIT)</li>
+  <li>yaml (BSD-3-Clause)</li>
+  <li>shared_preferences (BSD-3-Clause)</li>
+  <li>url_launcher (BSD-3-Clause)</li>
+  <li>flutter_inappwebview (Apache-2.0)</li>
+  <li>package_info_plus (BSD-3-Clause)</li>
+  <li>flutter_launcher_icons (MIT, development only)</li>
+</ul>
+
+<h3>Children's privacy</h3>
+<p>The app is not designed for children under 13 and collects no data from children.</p>
+
+<h3>Changes</h3>
+<p>If this policy changes, this page and its last-updated date will be updated. Significant changes will be announced in the app.</p>
+
+<h3>Contact</h3>
+<p>Questions about this policy: <a href="mailto:mukispace@gmail.com">mukispace@gmail.com</a></p>
+
+<hr>
+
+<p class="footer-note">Hyday MD is a mobile reader for the <a href="https://hyday.web.app/">Hyday</a> notes app. Hyday MD does not connect to Hyday's servers or account system.</p>
+
+</section>
 
 </main>
 </body>
