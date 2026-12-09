@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hyday MD</title>
-<meta name="description" content="支援 frontmatter 的 iOS Markdown 閱讀器。">
+<meta name="description" content="Hyday MD 是 iOS 上的 Markdown 閱讀器與編輯器，可開啟 iPhone 與 Google 雲端硬碟中的筆記。Hyday MD is a Markdown reader and editor for iOS that opens notes on your iPhone and in Google Drive.">
 <style>
   :root {
     --bg: #f6f6f4;
@@ -23,60 +23,165 @@
     font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Helvetica Neue", Helvetica, sans-serif;
     font-size: 15px;
     line-height: 1.75;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
   main {
-    max-width: 680px;
+    max-width: 720px;
     margin: 0 auto;
-    padding: 96px 28px;
-    text-align: center;
+    padding: 72px 28px 64px;
   }
+  header { text-align: center; }
   h1 {
-    font-size: 36px;
+    font-size: 32px;
     font-weight: 700;
     letter-spacing: -0.02em;
-    margin: 0 0 12px;
+    line-height: 1.3;
+    margin: 0 0 8px;
   }
   .tagline {
     color: var(--muted);
-    font-size: 17px;
-    margin-bottom: 56px;
+    margin: 0 0 20px;
   }
-  .links {
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .links a {
+  nav a { margin: 0 10px; }
+  a {
     color: var(--primary);
     text-decoration: underline;
     text-decoration-color: rgba(34, 120, 98, 0.35);
     text-underline-offset: 4px;
-    font-size: 15px;
   }
-  .links a:hover { text-decoration-color: var(--primary); }
+  a:hover { text-decoration-color: var(--primary); }
+  section { margin-top: 48px; }
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0 0 12px;
+  }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 240px));
+    justify-content: center;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 64px 0 0;
+  }
   footer {
-    margin-top: 96px;
+    margin-top: 48px;
     color: var(--muted);
     font-size: 13px;
-    font-style: italic;
+    text-align: center;
   }
 </style>
 </head>
 <body>
 <main>
+
+<header>
   <h1>Hyday MD</h1>
-  <p class="tagline">支援 frontmatter 的 iOS Markdown 閱讀器</p>
-  <nav class="links">
+  <p class="tagline">iOS 上的 Markdown 閱讀器與編輯器，可開啟 iPhone 與 Google 雲端硬碟中的筆記</p>
+  <nav>
+    <a href="https://apps.apple.com/app/id6764302688">App Store</a>
     <a href="./support/">支援中心</a>
-    <a href="./privacy/">隱私政策</a>
-    <a href="mailto:mukispace@gmail.com">聯繫我們</a>
+    <a href="./privacy/">隱私權政策</a>
+    <a href="#en" lang="en">English</a>
   </nav>
-  <footer>
-    Hyday MD 即將於 App Store 上架
-  </footer>
+</header>
+
+<div class="shots">
+  <img src="./assets/05-reader-essay.png" alt="Hyday MD 閱讀畫面，顯示 frontmatter 標籤、標題、引用與清單">
+  <img src="./assets/06-reader-code.png" alt="Hyday MD 閱讀畫面，顯示 LaTeX 數學式與語法高亮的 Python 程式碼">
+</div>
+
+<section>
+  <h2>功能</h2>
+  <ul>
+    <li>開啟 iPhone 上的資料夾或單一 .md 檔案，包含 iCloud Drive，重新開啟 app 時不需要再次選擇</li>
+    <li>登入 Google 後，從 Google 雲端硬碟選擇資料夾或單一檔案閱讀與編輯</li>
+    <li>解析 frontmatter，於頁首顯示標題、類型、標籤與時間</li>
+    <li>支援雙向連結與標準 Markdown 連結跳轉，並可搜尋子資料夾中的檔名</li>
+    <li>渲染 LaTeX 數學式、程式碼語法高亮與 mermaid 圖表</li>
+    <li>閱讀時可直接勾選 checkbox，修改內容後存回原檔</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Hyday MD 如何使用 Google 雲端硬碟</h2>
+  <p>登入 Google 雲端硬碟是選用功能，不登入也能使用其他所有功能</p>
+  <ul>
+    <li>Hyday MD 要求 Google 雲端硬碟的讀寫權限，用途是讀取你所選資料夾中的 markdown 與圖片，並在你存檔或勾選 checkbox 時，將該檔案的新內容寫回 Google 雲端硬碟上的原檔</li>
+    <li>Hyday MD 不會在你的雲端硬碟新增、刪除、移動或分享任何檔案</li>
+    <li>所有連線都由你的裝置直接連到 Google，不經過開發者的伺服器；開發者無法取得你的帳號資訊與檔案內容</li>
+    <li>Google 雲端硬碟的資料只用來在 app 中顯示與編輯你的檔案，不用於廣告，也不提供給任何第三方</li>
+  </ul>
+  <p>完整說明請見<a href="./privacy/#google-drive">隱私權政策</a></p>
+</section>
+
+<section>
+  <h2>聯絡方式</h2>
+  <p>如有任何問題，請寄信至 <a href="mailto:mukispace@gmail.com">mukispace@gmail.com</a></p>
+</section>
+
+<hr>
+
+<div id="en" lang="en">
+
+<section>
+  <h2>About Hyday MD</h2>
+  <p>Hyday MD is a Markdown reader and editor for iOS. It opens notes stored on your iPhone, in iCloud Drive, and in Google Drive.</p>
+  <nav>
+    <a href="https://apps.apple.com/app/id6764302688">App Store</a>
+    <a href="./support/">Support</a>
+    <a href="./privacy/#en">Privacy Policy</a>
+  </nav>
+</section>
+
+<section>
+  <h2>Features</h2>
+  <ul>
+    <li>Open a folder or a single .md file on your iPhone, including iCloud Drive, and reopen it without choosing it again.</li>
+    <li>Sign in with Google to read and edit a folder or a single file from Google Drive.</li>
+    <li>Parse frontmatter and show the title, type, tags, and dates at the top of each note.</li>
+    <li>Follow wiki links and standard Markdown links, and search file names across subfolders.</li>
+    <li>Render LaTeX math, syntax-highlighted code, and mermaid diagrams.</li>
+    <li>Tick checkboxes while reading and save edits back to the original file.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How Hyday MD uses Google Drive</h2>
+  <p>Signing in to Google Drive is optional. Every other feature works without it.</p>
+  <ul>
+    <li>Hyday MD requests read and write access to Google Drive so it can read the Markdown files and images in the folder you choose, and write a file's new content back to the original file in Google Drive when you save or tick a checkbox.</li>
+    <li>Hyday MD never creates, deletes, moves, or shares files in your Google Drive.</li>
+    <li>All connections go directly from your device to Google, never through the developer's servers. The developer has no access to your account information or file contents.</li>
+    <li>Google Drive data is used only to display and edit your files in the app. It is not used for advertising and is not shared with any third party.</li>
+  </ul>
+  <p>See the <a href="./privacy/#en-google-drive">Privacy Policy</a> for details.</p>
+</section>
+
+<section>
+  <h2>Contact</h2>
+  <p>Questions: <a href="mailto:mukispace@gmail.com">mukispace@gmail.com</a></p>
+</section>
+
+</div>
+
+<footer>Hyday MD 是 <a href="https://hyday.web.app/">Hyday</a> 筆記 app 的行動閱讀器 / Hyday MD is a mobile reader for the Hyday notes app</footer>
+
 </main>
 </body>
 </html>
